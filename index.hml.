@@ -1,1 +1,79 @@
-dgivdkvdkvck
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07130e">
+  <title>MICHAEL FOOTBALL GAME</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">MF</span>
+      <div>
+        <h1>MICHAEL FOOTBALL</h1>
+        <p>THE BEAUTIFUL GAME</p>
+      </div>
+    </div>
+
+    <div class="wallet">
+      <span>🪙 10,000</span>
+      <span>💎 500</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <p class="eyebrow">WELCOME TO YOUR CLUB</p>
+      <h2>MAKE FOOTBALL HISTORY.</h2>
+      <p>Build your team. Control the match. Become champions.</p>
+    </section>
+
+    <section class="stadium-card">
+      <div class="stadium-heading">
+        <span>LIVE MATCH EXPERIENCE</span>
+        <span class="live-label">3D STADIUM</span>
+      </div>
+
+      <div id="game-container">
+        <div class="loading">PREPARING THE STADIUM...</div>
+      </div>
+
+      <div class="match-info">
+        <div>
+          <strong>MICHAEL FC</strong>
+          <span>HOME</span>
+        </div>
+        <div class="score">0 - 0</div>
+        <div>
+          <strong>VISITORS</strong>
+          <span>AWAY</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-actions">
+      <button id="play-button" class="primary-button">
+        KICK OFF MATCH
+      </button>
+
+      <div class="menu-grid">
+        <button>👥 <span>MY SQUAD</span></button>
+        <button>🏆 <span>COMPETITIONS</span></button>
+        <button>🔄 <span>TRANSFERS</span></button>
+        <button>⚙️ <span>SETTINGS</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    MICHAEL FOOTBALL GAME · BUILT FOR FOOTBALL FANS
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
