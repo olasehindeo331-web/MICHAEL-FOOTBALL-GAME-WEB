@@ -1,135 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07130d">
 <title>MICHAEL FOOTBALL GAME 27</title>
 
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #07150e;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #101d17;
-  padding: 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 2px solid #d6ad37;
-}
-
-.logo {
-  font-size: 19px;
-  font-weight: bold;
-  color: #f4ce50;
-}
-
-.wallet {
-  font-size: 12px;
-  color: white;
-}
-
-#home-page {
-  min-height: calc(100vh - 60px);
-  padding: 25px 15px;
-  text-align: center;
-  background:
-    linear-gradient(#0008, #000c),
-    url("file_00000000c5189210ae0795e56ef8e5f8.png")
-    center top / cover no-repeat;
-}
-
-.home-title {
-  margin-top: 35px;
-  font-size: 30px;
-  font-weight: bold;
-  color: #f5d15c;
-  text-shadow: 2px 3px 8px black;
-}
-
-.home-subtitle {
-  margin-bottom: 30px;
-  color: white;
-}
-
-.menu {
-  max-width: 430px;
-  margin: auto;
-  display: grid;
-  gap: 13px;
-}
-
-.menu button {
-  padding: 17px;
-  border: 1px solid #e6c24e;
-  border-radius: 9px;
-  background: #142b20e8;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-}
-
-.menu button:active {
-  background: #b38a21;
-}
-
-.mode-page {
-  display: none;
-  padding: 15px;
-  min-height: 80vh;
-  text-align: center;
-}
-
-.mode-page.active {
-  display: block;
-}
-
-.back-button {
-  padding: 12px 20px;
-  background: #d4ad36;
-  color: #111;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
-  margin: 10px;
-}
-
-.panel {
-  background: #14291e;
-  border: 1px solid #c7a63c;
-  border-radius: 12px;
-  padding: 22px;
-  margin: 20px auto;
-  max-width: 500px;
-}
-
-#game-container {
-  width: 100%;
-  height: min(72vh, 540px);
-  min-height: 340px;
-  position: relative;
-  overflow: hidden;
-  background: #173b27;
-  border-radius: 8px;
-}
-
-#game-container canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-#mode-message {
-  margin: 12px;
-  color: #e8c84d;
-}
-</style>
+<link rel="stylesheet" href="style.css">
 
 <script type="importmap">
 {
@@ -145,12 +23,21 @@ header {
 
 <header>
   <div class="logo">MICHAEL FOOTBALL 27</div>
-  <div class="wallet">🪙 10,000 &nbsp; 💎 1,000</div>
+  <div class="wallet">
+    🪙 10,000 &nbsp; 💎 1,000
+  </div>
 </header>
 
+<!-- HOME -->
 <section id="home-page">
-  <div class="home-title">MICHAEL FOOTBALL GAME</div>
-  <div class="home-subtitle">THE NEXT GENERATION OF FOOTBALL</div>
+
+  <div class="home-title">
+    MICHAEL FOOTBALL GAME
+  </div>
+
+  <div class="home-subtitle">
+    THE NEXT GENERATION OF FOOTBALL
+  </div>
 
   <div class="menu">
     <button onclick="showPage('live-page')">LIVE MODE</button>
@@ -161,8 +48,10 @@ header {
     <button onclick="showPage('transfer-page')">TRANSFER MARKET</button>
     <button onclick="showPage('settings-page')">CLUB SETTINGS</button>
   </div>
+
 </section>
 
+<!-- LIVE -->
 <section id="live-page" class="mode-page">
   <h2>LIVE MODE</h2>
   <div class="panel">
@@ -172,13 +61,15 @@ header {
   <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
+<!-- EXHIBITION -->
 <section id="exhibition-page" class="mode-page">
   <h2>EXHIBITION MATCH</h2>
-  <div id="mode-message">Preparing the football stadium...</div>
+  <div id="mode-message">Preparing stadium...</div>
   <div id="game-container"></div>
   <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
+<!-- CAREER -->
 <section id="career-page" class="mode-page">
   <h2>CAREER MODE</h2>
   <div class="panel">
@@ -189,15 +80,17 @@ header {
   <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
+<!-- COMPETITIONS -->
 <section id="competitions-page" class="mode-page">
   <h2>COMPETITIONS</h2>
   <div class="panel">
     <h3>Football Competitions</h3>
-    <p>Tournaments and leagues will appear here.</p>
+    <p>Leagues and tournaments will appear here.</p>
   </div>
   <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
+<!-- SQUAD -->
 <section id="squad-page" class="mode-page">
   <h2>MY SQUAD</h2>
   <div class="panel">
@@ -207,20 +100,22 @@ header {
   <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
+<!-- TRANSFER MARKET -->
 <section id="transfer-page" class="mode-page">
   <h2>TRANSFER MARKET</h2>
   <div class="panel">
     <h3>Player Transfers</h3>
-    <p>Player transfer features will be developed here.</p>
+    <p>Discover and recruit football players.</p>
   </div>
   <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
+<!-- CLUB SETTINGS -->
 <section id="settings-page" class="mode-page">
   <h2>CLUB SETTINGS</h2>
   <div class="panel">
     <h3>Club Management</h3>
-    <p>Manage your club settings here.</p>
+    <p>Manage your football club.</p>
   </div>
   <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
@@ -235,7 +130,9 @@ function showPage(pageId) {
 
   const page = document.getElementById(pageId);
 
-  if (page) page.classList.add("active");
+  if (page) {
+    page.classList.add("active");
+  }
 
   if (pageId === "exhibition-page") {
     if (typeof window.startExhibition === "function") {
