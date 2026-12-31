@@ -1,43 +1,38 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MICHAEL FOOTBALL GAME</title>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<title>MICHAEL FOOTBALL GAME 27</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #07130d;
+  background: #07150e;
   color: white;
+  font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 17px;
-  background: #071c12;
+  background: #101d17;
+  padding: 15px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 2px solid #d9ae35;
+  border-bottom: 2px solid #d6ad37;
 }
 
-header h2 {
-  margin: 0;
-  color: #e9bd43;
-  font-size: 18px;
+.logo {
+  font-size: 19px;
+  font-weight: bold;
+  color: #f4ce50;
 }
 
 .wallet {
   font-size: 12px;
-  color: #f5d56c;
+  color: white;
 }
 
 #home-page {
@@ -45,52 +40,48 @@ header h2 {
   padding: 25px 15px;
   text-align: center;
   background:
-    linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.85)),
+    linear-gradient(#0008, #000c),
     url("file_00000000c5189210ae0795e56ef8e5f8.png")
     center top / cover no-repeat;
 }
 
-.hero {
-  padding: 35px 10px 25px;
-}
-
-.hero h1 {
-  color: #f5ca45;
-  font-size: 34px;
-  text-shadow: 2px 3px 5px black;
-}
-
-.hero p {
+.home-title {
+  margin-top: 35px;
+  font-size: 30px;
   font-weight: bold;
-  text-shadow: 1px 2px 4px black;
+  color: #f5d15c;
+  text-shadow: 2px 3px 8px black;
+}
+
+.home-subtitle {
+  margin-bottom: 30px;
+  color: white;
 }
 
 .menu {
-  max-width: 450px;
-  margin: 20px auto;
+  max-width: 430px;
+  margin: auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 13px;
 }
 
-.menu button, .back-button {
-  padding: 17px 8px;
-  border: 1px solid #e9bd43;
+.menu button {
+  padding: 17px;
+  border: 1px solid #e6c24e;
   border-radius: 9px;
-  background: #102b1c;
+  background: #142b20e8;
   color: white;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: bold;
-  cursor: pointer;
 }
 
-.menu button:active, .back-button:active {
-  background: #b58b21;
+.menu button:active {
+  background: #b38a21;
 }
 
 .mode-page {
   display: none;
-  padding: 20px;
+  padding: 15px;
   min-height: 80vh;
   text-align: center;
 }
@@ -99,33 +90,33 @@ header h2 {
   display: block;
 }
 
-.mode-page h1 {
-  color: #e9bd43;
+.back-button {
+  padding: 12px 20px;
+  background: #d4ad36;
+  color: #111;
+  border: 0;
+  border-radius: 7px;
+  font-weight: bold;
+  margin: 10px;
 }
 
 .panel {
-  max-width: 500px;
-  margin: 25px auto;
-  padding: 25px;
-  background: #102b1c;
-  border: 1px solid #c59b31;
+  background: #14291e;
+  border: 1px solid #c7a63c;
   border-radius: 12px;
-}
-
-.back-button {
-  margin-bottom: 20px;
-  padding: 12px 20px;
+  padding: 22px;
+  margin: 20px auto;
+  max-width: 500px;
 }
 
 #game-container {
   width: 100%;
-  max-width: 700px;
-  height: 400px;
-  margin: 20px auto;
+  height: min(72vh, 540px);
+  min-height: 340px;
+  position: relative;
   overflow: hidden;
-  border: 2px solid #d9ae35;
-  border-radius: 10px;
-  background: #142b20;
+  background: #173b27;
+  border-radius: 8px;
 }
 
 #game-container canvas {
@@ -134,32 +125,32 @@ header h2 {
   height: 100%;
 }
 
-@media(max-width: 400px) {
-  .hero h1 {
-    font-size: 27px;
-  }
-
-  #game-container {
-    height: 300px;
-  }
+#mode-message {
+  margin: 12px;
+  color: #e8c84d;
 }
 </style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 </head>
 
 <body>
 
 <header>
-  <h2>MICHAEL FOOTBALL</h2>
-  <div class="wallet">🪙 10,000 | 💎 1,000</div>
+  <div class="logo">MICHAEL FOOTBALL 27</div>
+  <div class="wallet">🪙 10,000 &nbsp; 💎 1,000</div>
 </header>
 
-<main>
-
 <section id="home-page">
-  <div class="hero">
-    <h1>MICHAEL FOOTBALL 27</h1>
-    <p>BUILD YOUR CLUB. PLAY YOUR GAME.</p>
-  </div>
+  <div class="home-title">MICHAEL FOOTBALL GAME</div>
+  <div class="home-subtitle">THE NEXT GENERATION OF FOOTBALL</div>
 
   <div class="menu">
     <button onclick="showPage('live-page')">LIVE MODE</button>
@@ -173,69 +164,66 @@ header h2 {
 </section>
 
 <section id="live-page" class="mode-page">
-  <button class="back-button" onclick="goHome()">← BACK TO HOME</button>
-  <h1>LIVE MODE</h1>
+  <h2>LIVE MODE</h2>
   <div class="panel">
-    <h2>Live Football</h2>
-    <p>Live online matches will be developed here.</p>
+    <h3>Live Football</h3>
+    <p>Live match features will be developed here.</p>
   </div>
+  <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
 <section id="exhibition-page" class="mode-page">
-  <button class="back-button" onclick="goHome()">← BACK TO HOME</button>
-  <h1>EXHIBITION MODE</h1>
-  <p>3D Football Stadium</p>
+  <h2>EXHIBITION MATCH</h2>
+  <div id="mode-message">Preparing the football stadium...</div>
   <div id="game-container"></div>
-  <p id="mode-message">Your exhibition stadium will appear here.</p>
+  <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
 <section id="career-page" class="mode-page">
-  <button class="back-button" onclick="goHome()">← BACK TO HOME</button>
-  <h1>CAREER MODE</h1>
+  <h2>CAREER MODE</h2>
   <div class="panel">
-    <h2>Manager Career</h2>
-    <p>Manage your football club and build your team.</p>
-    <p>Career progression will be developed here.</p>
+    <h3>Build Your Football Career</h3>
+    <p>Manage your club and develop your players.</p>
+    <p>Career features are under development.</p>
   </div>
+  <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
 <section id="competitions-page" class="mode-page">
-  <button class="back-button" onclick="goHome()">← BACK TO HOME</button>
-  <h1>COMPETITIONS</h1>
+  <h2>COMPETITIONS</h2>
   <div class="panel">
-    <h2>Football Tournaments</h2>
-    <p>League, Cup and International competitions.</p>
+    <h3>Football Competitions</h3>
+    <p>Tournaments and leagues will appear here.</p>
   </div>
+  <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
 <section id="squad-page" class="mode-page">
-  <button class="back-button" onclick="goHome()">← BACK TO HOME</button>
-  <h1>MY SQUAD</h1>
+  <h2>MY SQUAD</h2>
   <div class="panel">
-    <h2>Team Management</h2>
+    <h3>Team Management</h3>
     <p>View and manage your football players.</p>
   </div>
+  <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
 <section id="transfer-page" class="mode-page">
-  <button class="back-button" onclick="goHome()">← BACK TO HOME</button>
-  <h1>TRANSFER MARKET</h1>
+  <h2>TRANSFER MARKET</h2>
   <div class="panel">
-    <h2>Player Transfers</h2>
-    <p>Buy and sell football players.</p>
+    <h3>Player Transfers</h3>
+    <p>Player transfer features will be developed here.</p>
   </div>
+  <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
 
 <section id="settings-page" class="mode-page">
-  <button class="back-button" onclick="goHome()">← BACK TO HOME</button>
-  <h1>CLUB SETTINGS</h1>
+  <h2>CLUB SETTINGS</h2>
   <div class="panel">
-    <h2>Club Management</h2>
-    <p>Customize your club name, badge and kit.</p>
+    <h3>Club Management</h3>
+    <p>Manage your club settings here.</p>
   </div>
+  <button class="back-button" onclick="goHome()">BACK TO HOME</button>
 </section>
-
-</main>
 
 <script>
 function showPage(pageId) {
@@ -245,7 +233,9 @@ function showPage(pageId) {
     page.classList.remove("active");
   });
 
-  document.getElementById(pageId).classList.add("active");
+  const page = document.getElementById(pageId);
+
+  if (page) page.classList.add("active");
 
   if (pageId === "exhibition-page") {
     if (typeof window.startExhibition === "function") {
@@ -263,7 +253,15 @@ function goHome() {
 }
 </script>
 
-<script src="game.js"></script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+window.THREE = THREE;
+window.GLTFLoader = GLTFLoader;
+
+await import("./game.js");
+</script>
 
 </body>
 </html>
