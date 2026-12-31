@@ -1,346 +1,336 @@
 
-"use strict";
-
-// MICHAEL FOOTBALL GAME
-// 3D browser football foundation
-
 const container = document.getElementById("game-container");
+const message = document.getElementById("mode-message");
 
-if (!window.THREE) {
-  container.innerHTML = "Unable to load 3D graphics. Check your internet connection.";
-  throw new Error("Three.js failed to load.");
-}
+let currentMode = "";
+let matchTime = 0;
+let homeScore = 0;
+let awayScore = 0;
+let matchTimer = null;
+let careerWins = Number(localStorage.getItem("mfWins") || 0);
+let careerMatches = Number(localStorage.getItem("mfMatches") || 0);
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x101b27);
-scene.fog = new THREE.Fog(0x101b27, 90, 190);
+const teams = [
+  "MICHAEL FC",
+  "REAL MADRID",
+  "BARCELONA",
+  "MANCHESTER CITY",
+  "LIVERPOOL",
+  "ARSENAL",
+  "CHELSEA",
+  "BAYERN MUNICH",
+  "PSG",
+  "JUVENTUS"
+];
 
-const camera = new THREE.PerspectiveCamera(
-  55,
-  container.clientWidth / container.clientHeight,
-  0.1,
-  500
-);
-
-camera.position.set(0, 48, 65);
-camera.lookAt(0, 0, 0);
-
-const renderer = new THREE.WebGLRenderer({
-  antialias: true,
-  powerPreference: "high-performance"
-});
-
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-renderer.setSize(container.clientWidth, container.clientHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-container.appendChild(renderer.domElement);
-
-const ambient = new THREE.HemisphereLight(0xffffff, 0x263b28, 2);
-scene.add(ambient);
-
-const sunlight = new THREE.DirectionalLight(0xffffff, 2.5);
-sunlight.position.set(-35, 65, 35);
-sunlight.castShadow = true;
-scene.add(sunlight);
-
-// MATERIALS
-
-const grassMaterial = new THREE.MeshStandardMaterial({
-  color: 0x26783d,
-  roughness: 0.95
-});
-
-const whiteMaterial = new THREE.MeshStandardMaterial({
-  color: 0xffffff
-});
-
-const blueMaterial = new THREE.MeshStandardMaterial({
-  color: 0x1459df,
-  roughness: 0.7
-});
-
-const redMaterial = new THREE.MeshStandardMaterial({
-  color: 0xe32e32,
-  roughness: 0.7
-});
-
-const darkMaterial = new THREE.MeshStandardMaterial({
-  color: 0x18252e
-});
-
-// FOOTBALL PITCH
-
-const field = new THREE.Mesh(
-  new THREE.PlaneGeometry(60, 100),
-  grassMaterial
-);
-
-field.rotation.x = -Math.PI / 2;
-field.receiveShadow = true;
-scene.add(field);
-
-// GRASS STRIPES
-
-for (let i = 0; i < 10; i++) {
-  const stripe = new THREE.Mesh(
-    new THREE.PlaneGeometry(60, 10),
-    new THREE.MeshStandardMaterial({
-      color: i % 2 === 0 ? 0x2d8444 : 0x246e39
-    })
-  );
-
-  stripe.rotation.x = -Math.PI / 2;
-  stripe.position.set(0, 0.015, -45 + i * 10);
-  scene.add(stripe);
-}
-
-// PITCH MARKINGS
-
-function line(x1, z1, x2, z2) {
-  const geometry = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(x1, 0.04, z1),
-    new THREE.Vector3(x2, 0.04, z2)
-  ]);
-
-  const marking = new THREE.Line(
-    geometry,
-    new THREE.LineBasicMaterial({ color: 0xffffff })
-  );
-
-  scene.add(marking);
-}
-
-line(-30, -50, 30, -50);
-line(-30, 50, 30, 50);
-line(-30, -50, -30, 50);
-line(30, -50, 30, 50);
-line(-30, 0, 30, 0);
-
-// CENTRE CIRCLE
-
-const circle = new THREE.Mesh(
-  new THREE.RingGeometry(9.8, 10, 64),
-  whiteMaterial
-);
-
-circle.rotation.x = -Math.PI / 2;
-circle.position.y = 0.05;
-scene.add(circle);
-
-// CENTRE SPOT
-
-const centreSpot = new THREE.Mesh(
-  new THREE.CircleGeometry(0.25, 24),
-  whiteMaterial
-);
-
-centreSpot.rotation.x = -Math.PI / 2;
-centreSpot.position.y = 0.06;
-scene.add(centreSpot);
-
-// PENALTY AREAS
-
-function makeBox(width, height, depth, x, y, z, material) {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(width, height, depth),
-    material
-  );
-
-  mesh.position.set(x, y, z);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  scene.add(mesh);
-  return mesh;
-}
-
-line(-20, -50, -20, -33);
-line(20, -50, 20, -33);
-line(-20, -33, 20, -33);
-
-line(-20, 50, -20, 33);
-line(20, 50, 20, 33);
-line(-20, 33, 20, 33);
-
-// GOALS
-
-function createGoal(z) {
-  const group = new THREE.Group();
-
-  const postMaterial = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    metalness: 0.2,
-    roughness: 0.4
-  });
-
-  function post(x, y, depth) {
-    const mesh = new THREE.Mesh(
-      new THREE.BoxGeometry(0.25, y, 0.25),
-      postMaterial
-    );
-
-    mesh.position.set(x, y / 2, depth);
-    group.add(mesh);
+// 3D STADIUM
+function createStadium() {
+  if (!container || !window.THREE) {
+    if (container) {
+      container.innerHTML =
+        '<div class="loading">3D stadium could not load. Check your internet connection.</div>';
+    }
+    return;
   }
 
-  post(-4, 3, 0);
-  post(4, 3, 0);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x87b9d8);
 
-  const crossbar = new THREE.Mesh(
-    new THREE.BoxGeometry(8, 0.25, 0.25),
-    postMaterial
+  const camera = new THREE.PerspectiveCamera(
+    55,
+    container.clientWidth / container.clientHeight,
+    0.1,
+    1000
   );
 
-  crossbar.position.set(0, 3, 0);
-  group.add(crossbar);
-
-  group.position.z = z;
-  scene.add(group);
-}
-
-createGoal(-50);
-createGoal(50);
-
-// FOOTBALL
-
-const ball = new THREE.Mesh(
-  new THREE.SphereGeometry(0.55, 24, 24),
-  new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.55
-  })
-);
-
-ball.position.set(0, 0.65, 0);
-ball.castShadow = true;
-scene.add(ball);
-
-// PLAYERS
-
-const players = [];
-
-function createPlayer(x, z, team, number) {
-  const group = new THREE.Group();
-
-  const jersey = team === 0 ? blueMaterial : redMaterial;
-
-  const body = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.55, 0.65, 4, 8),
-    jersey
-  );
-
-  body.position.y = 1.25;
-  body.castShadow = true;
-  group.add(body);
-
-  const head = new THREE.Mesh(
-    new THREE.SphereGeometry(0.35, 16, 16),
-    new THREE.MeshStandardMaterial({ color: 0xb9815b })
-  );
-
-  head.position.y = 2.15;
-  group.add(head);
-
-  const legMaterial = new THREE.MeshStandardMaterial({
-    color: 0x20252b
-  });
-
-  for (const side of [-1, 1]) {
-    const leg = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.16, 0.55, 3, 6),
-      legMaterial
-    );
-
-    leg.position.set(side * 0.2, 0.42, 0);
-    group.add(leg);
-  }
-
-  group.position.set(x, 0, z);
-  scene.add(group);
-
-  players.push({
-    object: group,
-    team: team,
-    number: number,
-    homeX: x,
-    homeZ: z
-  });
-}
-
-for (let i = 0; i < 11; i++) {
-  const x = (i % 4) * 9 - 13.5;
-  const z = Math.floor(i / 4) * 13 - 35;
-
-  createPlayer(x, z, 0, i + 1);
-  createPlayer(-x, -z, 1, i + 1);
-}
-
-// STADIUM STRUCTURE
-
-const standMaterial = new THREE.MeshStandardMaterial({
-  color: 0x263c50,
-  roughness: 0.85
-});
-
-makeBox(75, 12, 9, 0, 5, -58, standMaterial);
-makeBox(75, 12, 9, 0, 5, 58, standMaterial);
-makeBox(9, 12, 100, -38, 5, 0, standMaterial);
-makeBox(9, 12, 100, 38, 5, 0, standMaterial);
-
-// STADIUM FLOODLIGHTS
-
-for (const x of [-38, 38]) {
-  for (const z of [-48, 48]) {
-    makeBox(0.6, 22, 0.6, x, 11, z, whiteMaterial);
-
-    const light = new THREE.PointLight(0xffffff, 90, 65);
-    light.position.set(x, 22, z);
-    scene.add(light);
-  }
-}
-
-// CAMERA CONTROLS
-
-let cameraAngle = 0;
-
-function animate() {
-  requestAnimationFrame(animate);
-
-  ball.rotation.x += 0.005;
-  ball.rotation.z += 0.01;
-
-  cameraAngle += 0.0004;
-
-  camera.position.x = Math.sin(cameraAngle) * 3;
-  camera.position.y = 48;
-  camera.position.z = 65;
-
+  camera.position.set(0, 48, 62);
   camera.lookAt(0, 0, 0);
 
-  renderer.render(scene, camera);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(container.clientWidth, container.clientHeight);
+
+  container.innerHTML = "";
+  container.appendChild(renderer.domElement);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x345533, 2));
+
+  const sunlight = new THREE.DirectionalLight(0xffffff, 2);
+  sunlight.position.set(20, 40, 20);
+  scene.add(sunlight);
+
+  const grass = new THREE.Mesh(
+    new THREE.PlaneGeometry(100, 64),
+    new THREE.MeshStandardMaterial({ color: 0x197c36 })
+  );
+
+  grass.rotation.x = -Math.PI / 2;
+  scene.add(grass);
+
+  const lineMaterial = new THREE.LineBasicMaterial({ color: 0xffffff });
+
+  function line(points) {
+    const geometry = new THREE.BufferGeometry().setFromPoints(
+      points.map(p => new THREE.Vector3(p[0], 0.08, p[1]))
+    );
+    scene.add(new THREE.Line(geometry, lineMaterial));
+  }
+
+  line([[-50,-32],[50,-32],[50,32],[-50,32],[-50,-32]]);
+  line([[0,-32],[0,32]]);
+  line([[-50,0],[50,0]]);
+
+  const circlePoints = [];
+  for (let i = 0; i <= 80; i++) {
+    const a = i / 80 * Math.PI * 2;
+    circlePoints.push([Math.cos(a) * 10, Math.sin(a) * 10]);
+  }
+  line(circlePoints);
+
+  // Stadium stands
+  const standMaterial = new THREE.MeshStandardMaterial({
+    color: 0x263b32
+  });
+
+  for (let i = 0; i < 4; i++) {
+    const stand = new THREE.Mesh(
+      new THREE.BoxGeometry(110, 8, 8),
+      standMaterial
+    );
+    stand.position.set(0, 4, i < 2 ? -39 : 39);
+    scene.add(stand);
+  }
+
+  // Players
+  const players = [];
+
+  for (let team = 0; team < 2; team++) {
+    for (let i = 0; i < 11; i++) {
+      const material = new THREE.MeshStandardMaterial({
+        color: team === 0 ? 0xe9e9e9 : 0xd52c28
+      });
+
+      const player = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.8, 0.8, 2.5, 12),
+        material
+      );
+
+      player.position.set(
+        team === 0 ? -18 + (i % 4) * 8 : 18 - (i % 4) * 8,
+        1.3,
+        -25 + Math.floor(i / 4) * 17
+      );
+
+      scene.add(player);
+      players.push(player);
+    }
+  }
+
+  // Football
+  const ball = new THREE.Mesh(
+    new THREE.SphereGeometry(0.8, 20, 20),
+    new THREE.MeshStandardMaterial({ color: 0xffffff })
+  );
+
+  ball.position.set(0, 1, 0);
+  scene.add(ball);
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+
+    const t = clock.getElapsedTime();
+
+    players.forEach((player, i) => {
+      player.position.x += Math.sin(t + i) * 0.008;
+      player.position.z += Math.cos(t + i) * 0.008;
+    });
+
+    ball.rotation.x += 0.015;
+    ball.rotation.z += 0.02;
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener("resize", () => {
+    if (!container.clientWidth || !container.clientHeight) return;
+    camera.aspect = container.clientWidth / container.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(container.clientWidth, container.clientHeight);
+  });
 }
 
-animate();
+// MATCH SCORE
+function updateScore() {
+  const score = document.querySelector(".score");
+  if (score) score.textContent = homeScore + " - " + awayScore;
+}
 
-// RESPONSIVE SCREEN
+// MATCH CLOCK
+function startMatch() {
+  clearInterval(matchTimer);
 
-window.addEventListener("resize", () => {
-  const width = container.clientWidth;
-  const height = container.clientHeight;
+  matchTime = 0;
+  homeScore = 0;
+  awayScore = 0;
+  updateScore();
 
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
+  message.innerHTML = `
+    <h3>MATCH IN PROGRESS</h3>
+    <p id="match-clock">00:00</p>
+    <p>MICHAEL FC vs OPPONENT</p>
+    <button id="pause-match">PAUSE MATCH</button>
+    <button id="stop-match">END MATCH</button>
+  `;
 
-  renderer.setSize(width, height);
+  let paused = false;
+
+  matchTimer = setInterval(() => {
+    if (paused) return;
+
+    matchTime++;
+
+    const minutes = String(Math.floor(matchTime / 60)).padStart(2, "0");
+    const seconds = String(matchTime % 60).padStart(2, "0");
+
+    const clock = document.getElementById("match-clock");
+    if (clock) clock.textContent = minutes + ":" + seconds;
+
+    if (matchTime >= 180) {
+      clearInterval(matchTimer);
+      message.innerHTML += "<p>FULL TIME!</p>";
+    }
+  }, 1000);
+
+  document.getElementById("pause-match").onclick = function() {
+    paused = !paused;
+    this.textContent = paused ? "RESUME MATCH" : "PAUSE MATCH";
+  };
+
+  document.getElementById("stop-match").onclick = function() {
+    clearInterval(matchTimer);
+    message.innerHTML = "<h3>MATCH ENDED</h3><p>Return to the game modes to play again.</p>";
+  };
+}
+
+// LIVE MODE
+function openLiveMode() {
+  currentMode = "live";
+
+  message.innerHTML = `
+    <h3>🔴 LIVE MODE</h3>
+    <p>Enter the live match simulation.</p>
+    <p>This version runs locally. Online multiplayer will be developed separately.</p>
+    <button id="start-live">START MATCH</button>
+  `;
+
+  document.getElementById("start-live").onclick = startMatch;
+}
+
+// EXHIBITION MODE
+function openExhibition() {
+  currentMode = "exhibition";
+
+  const options = teams.map(team =>
+    `<option value="${team}">${team}</option>`
+  ).join("");
+
+  message.innerHTML = `
+    <h3>EXHIBITION MATCH</h3>
+    <p>Choose your two teams.</p>
+
+    <label>HOME TEAM</label>
+    <select id="home-team">${options}</select>
+
+    <label>AWAY TEAM</label>
+    <select id="away-team">${options}</select>
+
+    <button id="start-exhibition">START FRIENDLY MATCH</button>
+  `;
+
+  document.getElementById("start-exhibition").onclick = function() {
+    const home = document.getElementById("home-team").value;
+    const away = document.getElementById("away-team").value;
+
+    if (home === away) {
+      alert("Choose two different teams.");
+      return;
+    }
+
+    message.innerHTML = `
+      <h3>${home} VS ${away}</h3>
+      <p>EXHIBITION MATCH READY</p>
+      <button id="kickoff-exhibition">KICK OFF</button>
+    `;
+
+    document.getElementById("kickoff-exhibition").onclick = startMatch;
+  };
+}
+
+// CAREER MODE
+function openCareer() {
+  currentMode = "career";
+
+  message.innerHTML = `
+    <h3>🏆 CAREER MODE</h3>
+    <h2>MICHAEL FC</h2>
+    <p>Build your club and become champions.</p>
+    <p>Matches played: ${careerMatches}</p>
+    <p>Wins: ${careerWins}</p>
+    <p>Season: 1</p>
+    <button id="start-career">PLAY CAREER MATCH</button>
+  `;
+
+  document.getElementById("start-career").onclick = function() {
+    careerMatches++;
+    localStorage.setItem("mfMatches", careerMatches);
+
+    message.innerHTML = `
+      <h3>CAREER MATCH</h3>
+      <p>MICHAEL FC vs RIVAL FC</p>
+      <p>Match ready!</p>
+      <button id="career-kickoff">KICK OFF</button>
+    `;
+
+    document.getElementById("career-kickoff").onclick = function() {
+      startMatch();
+      message.innerHTML += `
+        <p>Career match started. Your career dashboard is saved on this device.</p>
+      `;
+    };
+  };
+}
+
+// GAME MODE BUTTONS
+document.querySelectorAll(".mode-card").forEach(button => {
+  button.addEventListener("click", () => {
+    const mode = button.dataset.mode;
+
+    if (mode === "live") openLiveMode();
+    if (mode === "exhibition") openExhibition();
+    if (mode === "career") openCareer();
+  });
 });
 
-// REMOVE LOADING MESSAGE
+// CLUB MENU
+document.getElementById("squad-button").onclick = () => {
+  message.innerHTML = "<h3>MY SQUAD</h3><p>Squad management is coming in the next development stage.</p>";
+};
 
-const loading = container.querySelector(".loading");
+document.getElementById("competition-button").onclick = () => {
+  message.innerHTML = "<h3>COMPETITIONS</h3><p>League and cup competitions are coming soon.</p>";
+};
 
-if (loading) {
-  loading.style.display = "none";
-}
+document.getElementById("transfer-button").onclick = () => {
+  message.innerHTML = "<h3>TRANSFER MARKET</h3><p>Player transfers are coming in the next development stage.</p>";
+};
 
-console.log("MICHAEL FOOTBALL GAME 3D ENGINE READY");
+document.getElementById("settings-button").onclick = () => {
+  message.innerHTML = "<h3>SETTINGS</h3><p>Game settings will be added soon.</p>";
+};
+
+// START STADIUM
+createStadium();
