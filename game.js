@@ -747,6 +747,9 @@ function makePlayer(model, teamMaterial, index) {
 // FALLBACK PLAYERS
 // ------------------------------------------------------------
 
+function createPlayers() {
+  createFallbackTeams();
+}
 function createFallbackTeams() {
   for (let i = 0; i < 11; i++) {
     const home = createFallbackPlayer(
